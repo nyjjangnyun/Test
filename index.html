@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <!-- 모바일 및 데스크톱 화면 비율에 맞추기 위한 뷰포트 설정 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>신 43년 계시록 암기 확인 예비 시험 - 계 21장</title>
+    <style>
+        /* 기본 레이아웃 및 폰트 스타일 */
+        body {
+            font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+            line-height: 1.9;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #333;
+        }
+
+        /* 상단 제목 스타일 */
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* 상단 제어 버튼 영역 */
+        .controls {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .controls button {
+            background-color: #d81b60;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            margin: 4px;
+            border-radius: 4px;
+            font-size: 0.95em;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .controls button:hover {
+            background-color: #ad1457;
+        }
+
+        /* 써보기 / 돌아가기 토글 버튼 스타일 */
+        .controls button#writeModeBtn {
+            background-color: #5c6bc0;
+        }
+
+        .controls button#writeModeBtn:hover {
+            background-color: #3f51b5;
+        }
+
+        .controls button#writeModeBtn.active {
+            background-color: #283593;
+            font-weight: bold;
+        }
+
+        /* 안내 문구 박스 스타일 */
+        .instruction {
+            text-align: center;
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        /* 성경 절 단위 블록 */
+        .verse-block {
+            margin-bottom: 20px;
+        }
+
+        .verse-num {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        /* 클릭 모드: 가려진 빈칸 스타일 */
+        .blank {
+            display: inline-block;
+            background-color: #f8bbd0;
+            color: transparent;
+            cursor: pointer;
+            padding: 0 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: all 0.2s;
+            user-select: none;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .blank:hover {
+            background-color: #f48fb1;
+        }
+
+        /* 클릭 모드: 정답이 드러난 상태 스타일 */
+        .blank.revealed {
+            background-color: transparent;
+            color: #d81b60;
+            border-bottom: 2px solid #d81b60;
+            border-radius: 0;
+            padding: 0 2px;
+        }
+
+        /* 써보기 모드: 직접 입력창 스타일 */
+        .write-input {
+            font-family: inherit;
+            font-size: 0.95em;
+            font-weight: bold;
+            padding: 2px 6px;
+            margin: 0 2px;
+            border: none;
+            border-bottom: 2px solid #9fa8da;
+            background-color: #f5f6ff;
+            border-radius: 4px 4px 0 0;
+            text-align: center;
+            color: #333;
+            outline: none;
+            max-width: 100%;
+            transition: all 0.2s;
+        }
+
+        .write-input:focus {
+            background-color: #fff;
+            border-bottom-color: #3f51b5;
+        }
+
+        /* 써보기 모드: 오답(빨간색) 표시 */
+        .write-input.wrong {
+            color: #e53935;
+            border-bottom-color: #e53935;
+            background-color: #ffebee;
+        }
+
+        /* 써보기 모드: 정답(초록색) 표시 */
+        .write-input.correct {
+            color: #2e7d32;
+            border-bottom-color: #2e7d32;
+            background-color: #e8f5e9;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 페이지 제목 -->
+    <h2>신 43년 계시록 암기 확인 예비 시험 - 계 21장</h2>
+    
+    <!-- 상단 기능 제어 버튼 영역 -->
+    <div class="controls">
+        <button type="button" onclick="hideAll()">모두 가리기</button>
+        <button type="button" onclick="showAll()">모두 보기</button>
+        <button type="button" id="writeModeBtn" onclick="toggleWriteMode()">써보기</button>
+    </div>
+
+    <!-- 현재 모드별 안내 메시지 -->
+    <div id="instructionText" class="instruction">💡 색칠된 빈칸을 클릭하면 정답이 나타나고, 다시 클릭하면 숨겨집니다.</div>
+
+    <!-- 계 21:1 ~ 21:14 문제 본문 -->
+    <div class="verse-block">
+        <div class="verse-num">1. 계 21:1</div>
+        <div>또 내가 <span class="blank" onclick="toggleBlank(this)">(① 새 하늘과 새 땅)</span>을 보니 처음 하늘과 처음 땅이 없어졌고 바다도 다시 있지 않더라</div>
+    </div>
+
+    <div class="verse-block">
+        <div class="verse-num">02. 계 21:2</div>
+        <div>또 내가 보매 <span class="blank" onclick="toggleBlank(this)">(② 거룩한 성 새 예루살렘)</span>이 하나님께로부터 하늘에서 내려오니 그 예비한 것이 <span class="blank" onclick="toggleBlank(this)">(③ 신부가 남편)</span>을 위하여 단장한 것 같더라</div>
+    </div>
+
+    <div class="verse-block">
+        <div class="verse-num">03. 계 21:3</div>
+        <div>내가 들으니 보좌에서 큰 음성이 나서 가로되 보라 <span class="blank" onclick="toggleBlank(this)">(④ 하나님의 장막)</span>이 사람들과 함께 있으매 하나님이 저희와 함께 거하시리니 저희는 <span class="blank" onclick="toggleBlank(this)">(⑤ 하나님의 백성)</span>이 되고 하나님은 친히 저희와 함께 계셔서</div>
+    </div>
+
+    <div class="verse-block">
+        <div class="verse-num">04. 계 21:4</div>
+        <div>모든 <span class="blank" onclick="toggleBlank(this)">(⑥ 눈물을 그 눈에서)</span> 씻기시매 다시 사망이 없고 애통하는 것이나 <span class="blank" onclick="toggleBlank(this)">(⑦ 곡하는 것이나)</span> 아픈 것이 다시 있지 아니하리니 처음 것들이 다 지나갔음이러라</div>
+    </div>
+
+    <div class="verse-block">
+        <div class="verse-num">05. 계 21:5</div>
+        <div>보좌에 앉으신 이가 가라사대 보라 내가 <span class="blank" onclick="toggleBlank(this)">(⑧ 만물을 새롭게)</span> 하노라 하시고 또 가라사대 이 말은 <span class="blank" onclick="toggleBlank(this)">(⑨ 신실하고 참되니)</span> 기록하라 하시고</div>
+    </div>
+
+    <div class="verse-block">
+        <div class="verse-num">06. 계 21:6</div>
+        <div>또 내게 말씀하시되 이루었도다 나는 <span class="blank" onclick="toggleBlank(this)">(⑩ 알파와 오메가)</span>요 처음과 나중이라 내가 <span class="blank" onclick="toggleBlank(this)">(⑪ 생명수 샘물)</span>로 목마른 자에게 값없이 주리니</div>
+    </div>
+
+    <div class="verse-block">
+        <div class="verse-num">07. 계 21:7</div>
+        <div><span class="blank" onclick="toggleBlank(this)">(⑫ 이기는 자)</span>는 이것들을 유업으로 얻으리라 나는 저의 하나님이 되고 <span class="blank" onclick="toggleBlank(this)">(⑬ 그는 내 아들)</span>이 되리라</div>
+    </div>
+
+    <div class="verse-block">
+        <div class="verse-num">08. 계 21:8</div>
+        <div>그러나 <span class="blank" onclick="toggleBlank(this)">(⑭ 두려워하는 자)</span>들과 믿지 아니하는 자들과 흉악한 자들과 살인자들과 행음자들과 술객들과 우상 숭배자들과 모든 <span class="blank" onclick="toggleBlank(this)">(⑮ 거짓말 하는 자)</span>들은 <span class="blank" onclick="toggleBlank(this)">(⑯ 불과 유황으로 타는 못)</span>에 참예하리니 이것이 둘째 사망이라</div>
+    </div>
+
+    <div class="verse-block">
+        <div class="verse-num">09. 계 21:9</div>
+        <div>일곱 대접을 가지고 <span class="blank" onclick="toggleBlank(this)">(⑰ 마지막 일곱 재앙)</span>을 담은 일곱 천사중 하나가 나아와서 내게 말하여 가로되 이리 오라 내가 신부 곧 <span class="blank" onclick="toggleBlank(this)">(⑱ 어린 양의 아내)</span>를 네게 보이리라 하고</div>
+    </div>
+
+    <div class="verse-block">
+        <div class="verse-num">10. 계 21:10</div>
+        <div>성령으로 나를 데리고 <span class="blank" onclick="toggleBlank(this)">(⑲ 크고 높은 산)</span>으로 올라가 하나님께로부터 하늘에서 내려오는 거룩한 성 예루살렘을 보이니</div>
+    </div>
+
+    <div class="verse-block">
+        <div class="verse-num">11. 계 21:11</div>
+        <div>하나님의 영광이 있으매 그 성의 빛이 <span class="blank" onclick="toggleBlank(this)">(⑳ 지극히 귀한 보석)</span> 같고 <span class="blank" onclick="toggleBlank(this)">(㉑ 벽옥과 수정)</span> 같이 맑더라</div>
+    </div>
+
+    <div class="verse-block">
+        <div class="verse-num">12. 계 21:12</div>
+        <div>크고 높은 성곽이 있고 <span class="blank" onclick="toggleBlank(this)">(㉒ 열 두 문)</span>이 있는데 문에 열두 천사가 있고 그 문들 위에 이름을 썼으니 이스라엘 자손 <span class="blank" onclick="toggleBlank(this)">(㉓ 열 두 지파)</span>의 이름들이라</div>
+    </div>
+
+    <div class="verse-block">
+        <div class="verse-num">계 21:13</div>
+        <div>동편에 세 문, 북편에 세 문, 남편에 세 문, 서편에 세 문이니</div>
+    </div>
+
+    <div class="verse-block">
+        <div class="verse-num">13. 계 21:14</div>
+        <div>그 성에 성곽은 <span class="blank" onclick="toggleBlank(this)">(㉔ 열 두 기초석)</span>이 있고 그 위에 <span class="blank" onclick="toggleBlank(this)">(㉕ 어린 양의 십 이 사도)</span>의 열두 이름이 있더라</div>
+    </div>
+
+    <script>
+        // 현재 써보기 모드 상태 플래그
+        let isWriteMode = false;
+
+        /**
+         * 클릭 모드에서 개별 빈칸 클릭 시 정답 표시 상태를 토글합니다.
+         * @param {HTMLElement} element - 클릭된 빈칸 span 요소
+         */
+        function toggleBlank(element) {
+            try {
+                if (!element) return;
+                element.classList.toggle('revealed');
+            } catch (error) {
+                console.error('빈칸 토글 오류:', error);
+            }
+        }
+
+        /**
+         * 모든 빈칸의 정답을 가리거나 입력창 내용을 초기화합니다.
+         */
+        function hideAll() {
+            try {
+                if (isWriteMode) {
+                    document.querySelectorAll('.write-input').forEach(input => {
+                        input.value = '';
+                        input.classList.remove('correct', 'wrong');
+                    });
+                } else {
+                    document.querySelectorAll('.blank').forEach(blank => {
+                        blank.classList.remove('revealed');
+                    });
+                }
+            } catch (error) {
+                console.error('모두 가리기 오류:', error);
+            }
+        }
+
+        /**
+         * 모든 빈칸의 정답을 표시하거나 입력창에 정답을 채웁니다.
+         */
+        function showAll() {
+            try {
+                if (isWriteMode) {
+                    document.querySelectorAll('.write-input').forEach(input => {
+                        input.value = input.dataset.answer || '';
+                        input.classList.remove('wrong');
+                        input.classList.add('correct');
+                    });
+                } else {
+                    document.querySelectorAll('.blank').forEach(blank => {
+                        blank.classList.add('revealed');
+                    });
+                }
+            } catch (error) {
+                console.error('모두 보기 오류:', error);
+            }
+        }
+
+        /**
+         * '써보기' 모드와 기본 클릭 모드 간 전환을 처리합니다.
+         * 써보기 모드 진입 시 버튼 텍스트가 '돌아가기'로 변경됩니다.
+         */
+        function toggleWriteMode() {
+            try {
+                isWriteMode = !isWriteMode;
+                const btn = document.getElementById('writeModeBtn');
+                const instruction = document.getElementById('instructionText');
+                const blanks = document.querySelectorAll('.blank');
+
+                if (isWriteMode) {
+                    btn.textContent = '돌아가기';
+                    btn.classList.add('active');
+                    instruction.textContent = '✍️ 빈칸에 정답을 직접 입력해 보세요. (띄어쓰기 무시 / 틀리면 빨간색, 맞으면 초록색)';
+
+                    blanks.forEach(blank => {
+                        const fullText = blank.textContent.trim();
+                        const numMatch = fullText.match(/[①-㉕]/);
+                        const numSymbol = numMatch ? numMatch[0] : '';
+                        const cleanAnswer = fullText.replace(/^\([①-㉕\s]*/, '').replace(/\)$/, '').trim();
+
+                        blank.style.display = 'none';
+
+                        const input = document.createElement('input');
+                        input.type = 'text';
+                        input.className = 'write-input';
+                        input.placeholder = numSymbol;
+                        input.dataset.answer = cleanAnswer;
+                        input.autocomplete = 'off';
+                        input.spellcheck = false;
+                        input.style.width = Math.max(cleanAnswer.length * 1.15, 4) + 'em';
+
+                        input.addEventListener('input', function () {
+                            checkAnswer(this);
+                        });
+
+                        blank.parentNode.insertBefore(input, blank.nextSibling);
+                    });
+                } else {
+                    btn.textContent = '써보기';
+                    btn.classList.remove('active');
+                    instruction.textContent = '💡 색칠된 빈칸을 클릭하면 정답이 나타나고, 다시 클릭하면 숨겨집니다.';
+
+                    document.querySelectorAll('.write-input').forEach(input => input.remove());
+                    blanks.forEach(blank => {
+                        blank.style.display = 'inline-block';
+                        blank.classList.remove('revealed');
+                    });
+                }
+            } catch (error) {
+                console.error('모드 전환 오류:', error);
+            }
+        }
+
+        /**
+         * 사용자 입력값과 정답을 띄어쓰기 없이 비교하여 색상을 변경합니다.
+         * @param {HTMLInputElement} input - 현재 입력 중인 input 요소
+         */
+        function checkAnswer(input) {
+            try {
+                const userVal = input.value.replace(/\s+/g, '');
+                const correctVal = (input.dataset.answer || '').replace(/\s+/g, '');
+
+                input.classList.remove('correct', 'wrong');
+
+                if (userVal === '') {
+                    return;
+                }
+                if (userVal === correctVal) {
+                    input.classList.add('correct');
+                } else {
+                    input.classList.add('wrong');
+                }
+            } catch (error) {
+                console.error('정답 판별 오류:', error);
+            }
+        }
+    </script>
+</body>
+</html>
