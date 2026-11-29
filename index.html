@@ -4,8 +4,13 @@
     <meta charset="UTF-8">
     <!-- 모바일 및 데스크톱 화면 비율에 맞추기 위한 뷰포트 설정 -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>신 43년 계시록 암기 확인 예비 시험 - 계 21장</title>
+    <title>신 43년 계시록 암기 확인 예비 시험 - 계 21장(2)</title>
     <style>
+        /* 박스 모델 초기화 및 가로 스크롤 방지 */
+        * {
+            box-sizing: border-box;
+        }
+
         /* 기본 레이아웃 및 폰트 스타일 */
         body {
             font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
@@ -14,34 +19,53 @@
             max-width: 800px;
             margin: 0 auto;
             color: #333;
+            background-color: #ffffff;
         }
 
-        /* 상단 제목 스타일 */
-        h2 {
+        /* 상단 제목 및 부제목 영역 */
+        .header-area {
             text-align: center;
             margin-bottom: 20px;
+        }
+
+        .header-area h2 {
+            margin: 0 0 8px 0;
+            font-size: 1.45em;
+            color: #222;
+        }
+
+        .subtitle {
+            margin: 0;
+            font-size: 0.95em;
+            color: #555;
+            font-weight: 500;
         }
 
         /* 상단 제어 버튼 영역 */
         .controls {
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .controls button {
             background-color: #d81b60;
             color: white;
             border: none;
-            padding: 8px 16px;
+            padding: 10px 18px;
             margin: 4px;
-            border-radius: 4px;
+            border-radius: 6px;
             font-size: 0.95em;
+            font-family: inherit;
             cursor: pointer;
-            transition: background-color 0.2s;
+            transition: background-color 0.2s, transform 0.1s;
         }
 
         .controls button:hover {
             background-color: #ad1457;
+        }
+
+        .controls button:active {
+            transform: scale(0.98);
         }
 
         /* 써보기 / 돌아가기 토글 버튼 스타일 */
@@ -58,26 +82,27 @@
             font-weight: bold;
         }
 
-        /* 안내 문구 박스 스타일 */
+        /* 안내 문구 배너 스타일 */
         .instruction {
             text-align: center;
             background-color: #f0f0f0;
-            padding: 10px;
-            border-radius: 5px;
-            margin-bottom: 20px;
+            padding: 12px 14px;
+            border-radius: 6px;
+            margin-bottom: 24px;
             font-size: 0.9em;
-            color: #666;
+            color: #555;
+            line-height: 1.5;
         }
 
         /* 성경 절 단위 블록 */
         .verse-block {
-            margin-bottom: 20px;
+            margin-bottom: 22px;
         }
 
         .verse-num {
             font-weight: bold;
-            margin-bottom: 5px;
-            color: #555;
+            margin-bottom: 4px;
+            color: #444;
         }
 
         /* 클릭 모드: 가려진 빈칸 스타일 */
@@ -87,12 +112,13 @@
             color: transparent;
             cursor: pointer;
             padding: 0 8px;
-            border-radius: 4px;
+            border-radius: 6px;
             font-weight: bold;
             transition: all 0.2s;
             user-select: none;
             min-width: 50px;
             text-align: center;
+            vertical-align: baseline;
         }
 
         .blank:hover {
@@ -148,8 +174,11 @@
 </head>
 <body>
 
-    <!-- 페이지 제목 -->
-    <h2>신 43년 계시록 암기 확인 예비 시험 - 계 21장</h2>
+    <!-- 상단 제목 및 범위 안내 -->
+    <div class="header-area">
+        <h2>신 43년 계시록 암기 확인 예비 시험 - 계 21장(2)</h2>
+        <p class="subtitle">범위) 계 21:15~27</p>
+    </div>
     
     <!-- 상단 기능 제어 버튼 영역 -->
     <div class="controls">
@@ -161,79 +190,74 @@
     <!-- 현재 모드별 안내 메시지 -->
     <div id="instructionText" class="instruction">💡 색칠된 빈칸을 클릭하면 정답이 나타나고, 다시 클릭하면 숨겨집니다.</div>
 
-    <!-- 계 21:1 ~ 21:14 문제 본문 -->
+    <!-- 계 21:15 ~ 21:27 문제 본문 (총 13문항, 25빈칸) -->
     <div class="verse-block">
-        <div class="verse-num">1. 계 21:1</div>
-        <div>또 내가 <span class="blank" onclick="toggleBlank(this)">(① 새 하늘과 새 땅)</span>을 보니 처음 하늘과 처음 땅이 없어졌고 바다도 다시 있지 않더라</div>
+        <div class="verse-num">01. 계 21:15 괄호 속에 들어갈 말을 성경대로 쓰시오.</div>
+        <div>내게 말하는 자가 그 성과 그 문들과 <span class="blank" onclick="toggleBlank(this)">(① 성곽을 척량)</span>하려고 금 갈대를 가졌더라</div>
     </div>
 
     <div class="verse-block">
-        <div class="verse-num">02. 계 21:2</div>
-        <div>또 내가 보매 <span class="blank" onclick="toggleBlank(this)">(② 거룩한 성 새 예루살렘)</span>이 하나님께로부터 하늘에서 내려오니 그 예비한 것이 <span class="blank" onclick="toggleBlank(this)">(③ 신부가 남편)</span>을 위하여 단장한 것 같더라</div>
+        <div class="verse-num">02. 계 21:16 괄호 속에 들어갈 말을 성경대로 쓰시오.</div>
+        <div>그 성은 <span class="blank" onclick="toggleBlank(this)">(② 네모가 반듯)</span>하여 장광이 같은지라 그 갈대로 그 성을 척량하니 <span class="blank" onclick="toggleBlank(this)">(③ 일만 이천 스다디온)</span>이요 장과 광과 고가 같더라</div>
     </div>
 
     <div class="verse-block">
-        <div class="verse-num">03. 계 21:3</div>
-        <div>내가 들으니 보좌에서 큰 음성이 나서 가로되 보라 <span class="blank" onclick="toggleBlank(this)">(④ 하나님의 장막)</span>이 사람들과 함께 있으매 하나님이 저희와 함께 거하시리니 저희는 <span class="blank" onclick="toggleBlank(this)">(⑤ 하나님의 백성)</span>이 되고 하나님은 친히 저희와 함께 계셔서</div>
+        <div class="verse-num">03. 계 21:17 괄호 속에 들어갈 말을 성경대로 쓰시오.</div>
+        <div>그 성곽을 척량하매 <span class="blank" onclick="toggleBlank(this)">(④ 일백 사십 사 규빗)</span>이니 사람의 척량 곧 천사의 척량이라</div>
     </div>
 
     <div class="verse-block">
-        <div class="verse-num">04. 계 21:4</div>
-        <div>모든 <span class="blank" onclick="toggleBlank(this)">(⑥ 눈물을 그 눈에서)</span> 씻기시매 다시 사망이 없고 애통하는 것이나 <span class="blank" onclick="toggleBlank(this)">(⑦ 곡하는 것이나)</span> 아픈 것이 다시 있지 아니하리니 처음 것들이 다 지나갔음이러라</div>
+        <div class="verse-num">04. 계 21:18 괄호 속에 들어갈 말을 성경대로 쓰시오.</div>
+        <div>그 <span class="blank" onclick="toggleBlank(this)">(⑤ 성곽은 벽옥)</span>으로 쌓였고 그 <span class="blank" onclick="toggleBlank(this)">(⑥ 성은 정금)</span>인데 맑은 유리 같더라</div>
     </div>
 
     <div class="verse-block">
-        <div class="verse-num">05. 계 21:5</div>
-        <div>보좌에 앉으신 이가 가라사대 보라 내가 <span class="blank" onclick="toggleBlank(this)">(⑧ 만물을 새롭게)</span> 하노라 하시고 또 가라사대 이 말은 <span class="blank" onclick="toggleBlank(this)">(⑨ 신실하고 참되니)</span> 기록하라 하시고</div>
+        <div class="verse-num">05. 계 21:19 괄호 속에 들어갈 말을 성경대로 쓰시오.</div>
+        <div>그 성의 <span class="blank" onclick="toggleBlank(this)">(⑦ 성곽의 기초석)</span>은 각색 보석으로 꾸몄는데 첫째 기초석은 벽옥이요 둘째는 남보석이요 세째는 옥수요 <span class="blank" onclick="toggleBlank(this)">(⑧ 네째는 녹보석)</span>이요</div>
     </div>
 
     <div class="verse-block">
-        <div class="verse-num">06. 계 21:6</div>
-        <div>또 내게 말씀하시되 이루었도다 나는 <span class="blank" onclick="toggleBlank(this)">(⑩ 알파와 오메가)</span>요 처음과 나중이라 내가 <span class="blank" onclick="toggleBlank(this)">(⑪ 생명수 샘물)</span>로 목마른 자에게 값없이 주리니</div>
+        <div class="verse-num">06. 계 21:20 괄호 속에 들어갈 말을 성경대로 쓰시오.</div>
+        <div>다섯째는 홍마노요 <span class="blank" onclick="toggleBlank(this)">(⑨ 여섯째는 홍보석)</span>이요 일곱째는 황옥이요 여덟째는 녹옥이요 아홉째는 담황옥이요 <span class="blank" onclick="toggleBlank(this)">(⑩ 열째는 비취옥)</span>이요 열 한째는 청옥이요 열 둘째는 자정이라</div>
     </div>
 
     <div class="verse-block">
-        <div class="verse-num">07. 계 21:7</div>
-        <div><span class="blank" onclick="toggleBlank(this)">(⑫ 이기는 자)</span>는 이것들을 유업으로 얻으리라 나는 저의 하나님이 되고 <span class="blank" onclick="toggleBlank(this)">(⑬ 그는 내 아들)</span>이 되리라</div>
+        <div class="verse-num">07. 계 21:21 괄호 속에 들어갈 말을 성경대로 쓰시오.</div>
+        <div>그 열 두 문은 <span class="blank" onclick="toggleBlank(this)">(⑪ 열 두 진주)</span>니 문마다 한 진주요 성의 길은 <span class="blank" onclick="toggleBlank(this)">(⑫ 맑은 유리 같은 정금)</span>이더라</div>
     </div>
 
     <div class="verse-block">
-        <div class="verse-num">08. 계 21:8</div>
-        <div>그러나 <span class="blank" onclick="toggleBlank(this)">(⑭ 두려워하는 자)</span>들과 믿지 아니하는 자들과 흉악한 자들과 살인자들과 행음자들과 술객들과 우상 숭배자들과 모든 <span class="blank" onclick="toggleBlank(this)">(⑮ 거짓말 하는 자)</span>들은 <span class="blank" onclick="toggleBlank(this)">(⑯ 불과 유황으로 타는 못)</span>에 참예하리니 이것이 둘째 사망이라</div>
+        <div class="verse-num">08. 계 21:22 괄호 속에 들어갈 말을 성경대로 쓰시오.</div>
+        <div><span class="blank" onclick="toggleBlank(this)">(⑬ 성안에 성전)</span>을 내가 보지 못하였으니 이는 주 하나님 곧 <span class="blank" onclick="toggleBlank(this)">(⑭ 전능하신 이)</span>와 및 <span class="blank" onclick="toggleBlank(this)">(⑮ 어린 양이 그 성전)</span>이심이라</div>
     </div>
 
     <div class="verse-block">
-        <div class="verse-num">09. 계 21:9</div>
-        <div>일곱 대접을 가지고 <span class="blank" onclick="toggleBlank(this)">(⑰ 마지막 일곱 재앙)</span>을 담은 일곱 천사중 하나가 나아와서 내게 말하여 가로되 이리 오라 내가 신부 곧 <span class="blank" onclick="toggleBlank(this)">(⑱ 어린 양의 아내)</span>를 네게 보이리라 하고</div>
+        <div class="verse-num">09. 계 21:23 괄호 속에 들어갈 말을 성경대로 쓰시오.</div>
+        <div>그 성은 <span class="blank" onclick="toggleBlank(this)">(⑯ 해나 달의 비췸)</span>이 쓸데 없으니 이는 하나님의 영광이 비취고 <span class="blank" onclick="toggleBlank(this)">(⑰ 어린 양)</span>이 그 등이 되심이라</div>
     </div>
 
     <div class="verse-block">
-        <div class="verse-num">10. 계 21:10</div>
-        <div>성령으로 나를 데리고 <span class="blank" onclick="toggleBlank(this)">(⑲ 크고 높은 산)</span>으로 올라가 하나님께로부터 하늘에서 내려오는 거룩한 성 예루살렘을 보이니</div>
+        <div class="verse-num">10. 계 21:24 괄호 속에 들어갈 말을 성경대로 쓰시오.</div>
+        <div>만국이 그 <span class="blank" onclick="toggleBlank(this)">(⑱ 빛 가운데로)</span> 다니고 <span class="blank" onclick="toggleBlank(this)">(⑲ 땅의 왕들)</span>이 자기 영광을 가지고 그리로 들어오리라</div>
     </div>
 
     <div class="verse-block">
-        <div class="verse-num">11. 계 21:11</div>
-        <div>하나님의 영광이 있으매 그 성의 빛이 <span class="blank" onclick="toggleBlank(this)">(⑳ 지극히 귀한 보석)</span> 같고 <span class="blank" onclick="toggleBlank(this)">(㉑ 벽옥과 수정)</span> 같이 맑더라</div>
+        <div class="verse-num">11. 계 21:25 괄호 속에 들어갈 말을 성경대로 쓰시오.</div>
+        <div>성문들을 낮에 <span class="blank" onclick="toggleBlank(this)">(⑳ 도무지 닫지)</span> 아니하리니 거기는 <span class="blank" onclick="toggleBlank(this)">(㉑ 밤이 없음)</span>이라</div>
     </div>
 
     <div class="verse-block">
-        <div class="verse-num">12. 계 21:12</div>
-        <div>크고 높은 성곽이 있고 <span class="blank" onclick="toggleBlank(this)">(㉒ 열 두 문)</span>이 있는데 문에 열두 천사가 있고 그 문들 위에 이름을 썼으니 이스라엘 자손 <span class="blank" onclick="toggleBlank(this)">(㉓ 열 두 지파)</span>의 이름들이라</div>
+        <div class="verse-num">12. 계 21:26 괄호 속에 들어갈 말을 성경대로 쓰시오.</div>
+        <div>사람들이 만국의 <span class="blank" onclick="toggleBlank(this)">(㉒ 영광과 존귀)</span>를 가지고 그리로 들어오겠고</div>
     </div>
 
     <div class="verse-block">
-        <div class="verse-num">계 21:13</div>
-        <div>동편에 세 문, 북편에 세 문, 남편에 세 문, 서편에 세 문이니</div>
-    </div>
-
-    <div class="verse-block">
-        <div class="verse-num">13. 계 21:14</div>
-        <div>그 성에 성곽은 <span class="blank" onclick="toggleBlank(this)">(㉔ 열 두 기초석)</span>이 있고 그 위에 <span class="blank" onclick="toggleBlank(this)">(㉕ 어린 양의 십 이 사도)</span>의 열두 이름이 있더라</div>
+        <div class="verse-num">13. 계 21:27 괄호 속에 들어갈 말을 성경대로 쓰시오.</div>
+        <div>무엇이든지 <span class="blank" onclick="toggleBlank(this)">(㉓ 속된 것)</span>이나 가증한 일 또는 <span class="blank" onclick="toggleBlank(this)">(㉔ 거짓말 하는 자)</span>는 결코 그리로 들어오지 못하되 오직 <span class="blank" onclick="toggleBlank(this)">(㉕ 어린 양의 생명책)</span>에 기록된 자들뿐이라</div>
     </div>
 
     <script>
-        // 현재 써보기 모드 상태 플래그
+        // 현재 써보기 모드 활성화 여부
         let isWriteMode = false;
 
         /**
@@ -250,7 +274,7 @@
         }
 
         /**
-         * 모든 빈칸의 정답을 가리거나 입력창 내용을 초기화합니다.
+         * 모든 빈칸의 정답을 가리거나 써보기 입력창을 초기화합니다.
          */
         function hideAll() {
             try {
@@ -270,7 +294,7 @@
         }
 
         /**
-         * 모든 빈칸의 정답을 표시하거나 입력창에 정답을 채웁니다.
+         * 모든 빈칸의 정답을 드러내거나 써보기 입력창에 정답을 채웁니다.
          */
         function showAll() {
             try {
@@ -292,7 +316,7 @@
 
         /**
          * '써보기' 모드와 기본 클릭 모드 간 전환을 처리합니다.
-         * 써보기 모드 진입 시 버튼 텍스트가 '돌아가기'로 변경됩니다.
+         * 써보기 모드 진입 시 버튼 문구가 '돌아가기'로 바뀝니다.
          */
         function toggleWriteMode() {
             try {
@@ -308,8 +332,10 @@
 
                     blanks.forEach(blank => {
                         const fullText = blank.textContent.trim();
+                        // 원문자(①~㉕) 추출하여 입력창 placeholder로 사용
                         const numMatch = fullText.match(/[①-㉕]/);
                         const numSymbol = numMatch ? numMatch[0] : '';
+                        // 괄호와 원문자를 제거한 순수 정답 텍스트 추출
                         const cleanAnswer = fullText.replace(/^\([①-㉕\s]*/, '').replace(/\)$/, '').trim();
 
                         blank.style.display = 'none';
@@ -321,6 +347,7 @@
                         input.dataset.answer = cleanAnswer;
                         input.autocomplete = 'off';
                         input.spellcheck = false;
+                        // 정답 길이에 비례하여 입력창 너비 설정
                         input.style.width = Math.max(cleanAnswer.length * 1.15, 4) + 'em';
 
                         input.addEventListener('input', function () {
